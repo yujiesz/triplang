@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Are You OK?</title>
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #74ebd5, #acb6e5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.container {
+    background: rgba(255,255,255,0.95);
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    text-align: center;
+    width: 90%;
+    max-width: 500px;
+}
+
+h1 {
+    font-size: 2.5rem;
+    margin-bottom: 30px;
+    color: #333;
+}
+
+.buttons button {
+    padding: 15px 30px;
+    margin: 10px;
+    font-size: 1.2rem;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#yes-btn {
+    background-color: #28a745;
+    color: white;
+}
+
+#yes-btn:hover {
+    background-color: #218838;
+}
+
+#no-btn {
+    background-color: #dc3545;
+    color: white;
+}
+
+#no-btn:hover {
+    background-color: #c82333;
+}
+
+.hidden {
+    display: none;
+}
+
+#video-box video {
+    width: 100%;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+#back-btn {
+    padding: 10px 20px;
+    font-size: 1rem;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    background-color: #007bff;
+    color: white;
+}
+
+#back-btn:hover {
+    background-color: #0056b3;
+}
+
+/* Optional: smooth fade-in effect for video */
+#video-box {
+    animation: fadeIn 0.5s ease;
+}
+@keyframes fadeIn {
+    from {opacity: 0;}
+    to {opacity: 1;}
+}
+</style>
+</head>
+<body>
+<div class="container">
+    <div id="question-box">
+        <h1>Musta Araw mo?</h1>
+        <div class="buttons">
+            <button id="yes-btn">Ok lang</button>
+            <button id="no-btn">Badtrip</button>
+        </div>
+    </div>
+
+    <div id="video-box" class="hidden">
+        <video id="response-video" controls autoplay>
+            <source src="" type="video/mp4">
+            Your browser does not support HTML5 video.
+        </video>
+        <button id="back-btn">Go Back</button>
+    </div>
+</div>
+
+<script>
+const yesBtn = document.getElementById('yes-btn');
+const noBtn = document.getElementById('no-btn');
+const questionBox = document.getElementById('question-box');
+const videoBox = document.getElementById('video-box');
+const videoElement = document.getElementById('response-video');
+const backBtn = document.getElementById('back-btn');
+
+yesBtn.addEventListener('click', () => {
+    videoElement.src = 'grats.mp4'; // palitan ng video mo
+    showVideo();
+});
+
+noBtn.addEventListener('click', () => {
+    videoElement.src = 'haha.mp4'; // palitan ng video mo
+    showVideo();
+});
+
+backBtn.addEventListener('click', () => {
+    videoElement.pause();
+    videoElement.currentTime = 0;
+    videoBox.classList.add('hidden');
+    questionBox.classList.remove('hidden');
+});
+
+function showVideo() {
+    questionBox.classList.add('hidden');
+    videoBox.classList.remove('hidden');
+    videoElement.play();
+}
+</script>
+</body>
+</html>
